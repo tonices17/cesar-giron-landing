@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>César Girón Peluquería | Peluquería Premium en Elche</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #222; }
+  :root { --gold: #c9a84c; --gold-light: #e8c96e; --dark: #0d0d0d; --dark2: #1a1a1a; --dark3: #222; }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(10,10,10,0.97); backdrop-filter: blur(10px);
+    padding: 14px 40px; display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-icon { font-size: 26px; }
+  .nav-logo-text { color: #fff; font-size: 1.1rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  .nav-logo-text span { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: #000; padding: 10px 22px;
+    border-radius: 4px; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+    transition: all 0.3s; letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0a0a 0%, #111 50%, #0d0d0d 100%);
+    display: flex; align-items: center; padding: 100px 40px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+  .hero::after {
+    content: '✂'; position: absolute; right: 8%; top: 50%; transform: translateY(-50%);
+    font-size: 18rem; opacity: 0.04; color: var(--gold); line-height: 1;
+  }
+  .hero-content { max-width: 650px; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.35);
+    color: var(--gold); padding: 7px 18px; border-radius: 3px; font-size: 0.8rem;
+    margin-bottom: 28px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 3.2rem; color: #fff; font-weight: 800; line-height: 1.15;
+    margin-bottom: 20px; letter-spacing: -0.5px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: #999; font-size: 1.1rem; line-height: 1.7; margin-bottom: 36px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 52px; }
+  .btn-gold {
+    background: var(--gold); color: #000; padding: 15px 34px;
+    border-radius: 4px; text-decoration: none; font-weight: 700; font-size: 0.95rem;
+    transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+  .btn-outline {
+    background: transparent; color: #fff; padding: 15px 34px;
+    border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    border: 1px solid rgba(255,255,255,0.25); transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats { display: flex; gap: 44px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 2rem; font-weight: 800; color: var(--gold); }
+  .stat-label { color: #666; font-size: 0.8rem; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+  .stat-divider { width: 1px; background: rgba(201,168,76,0.2); align-self: stretch; }
+
+  /* SECCIÓN BASE */
+  section { padding: 80px 40px; }
+  .section-label {
+    text-align: center; color: var(--gold); font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title { font-size: 2.2rem; font-weight: 800; text-align: center; margin-bottom: 12px; color: #0d0d0d; }
+  .section-title-light { font-size: 2.2rem; font-weight: 800; text-align: center; margin-bottom: 12px; color: #fff; }
+  .section-sub { text-align: center; color: #666; font-size: 1rem; max-width: 580px; margin: 0 auto 50px; line-height: 1.6; }
+  .section-sub-light { text-align: center; color: #888; font-size: 1rem; max-width: 580px; margin: 0 auto 50px; line-height: 1.6; }
+
+  /* SERVICIOS */
+  .servicios { background: #f9f9f9; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; max-width: 1100px; margin: 0 auto; background: #e8e8e8; border: 1px solid #e8e8e8; }
+  .service-card {
+    background: #fff; padding: 36px 28px; text-align: center;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px;
+    background: var(--gold); transform: scaleX(0); transition: transform 0.3s;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-card:hover { background: #fafafa; }
+  .service-icon { font-size: 2.5rem; margin-bottom: 16px; }
+  .service-card h3 { font-size: 1rem; color: #111; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .service-card p { color: #777; font-size: 0.88rem; line-height: 1.5; }
+  .service-price { margin-top: 14px; color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+
+  /* POR QUÉ */
+  .porque { background: var(--dark); }
+  .porque-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; max-width: 1100px; margin: 0 auto; }
+  .porque-item {
+    padding: 36px 32px; border: 1px solid rgba(201,168,76,0.1);
+    transition: all 0.3s;
+  }
+  .porque-item:hover { background: rgba(201,168,76,0.05); border-color: rgba(201,168,76,0.3); }
+  .porque-num { font-size: 3rem; font-weight: 800; color: rgba(201,168,76,0.15); line-height: 1; margin-bottom: 12px; }
+  .porque-item h3 { color: #fff; font-size: 1rem; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  .porque-item p { color: #666; font-size: 0.9rem; line-height: 1.6; }
+
+  /* RESEÑAS */
+  .resenas { background: #fff; }
+  .resenas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .resena-card {
+    background: #fafafa; border: 1px solid #ebebeb; padding: 30px;
+    transition: all 0.3s; position: relative;
+  }
+  .resena-card:hover { border-color: var(--gold); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+  .resena-stars { color: #f9a825; font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .resena-text { color: #444; line-height: 1.7; font-style: italic; margin-bottom: 18px; font-size: 0.95rem; }
+  .resena-author { display: flex; align-items: center; gap: 12px; }
+  .resena-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #8b6914);
+    display: flex; align-items: center; justify-content: center;
+    color: #000; font-weight: 800; font-size: 0.9rem;
+  }
+  .resena-name { font-weight: 700; color: #111; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .resena-via { color: #aaa; font-size: 0.78rem; margin-top: 2px; }
+  .resena-badge { background: rgba(201,168,76,0.1); color: var(--gold); padding: 4px 12px; border-radius: 3px; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-left: auto; }
+
+  /* HORARIO Y MAPA */
+  .info-section { background: #f9f9f9; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto; }
+  @media (max-width: 768px) { .info-grid { grid-template-columns: 1fr; } }
+  .horario-card { background: #fff; border: 1px solid #ebebeb; padding: 36px; }
+  .horario-card h3 { font-size: 1rem; color: #111; font-weight: 700; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; }
+  .horario-card h3 span { color: var(--gold); }
+  .horario-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+  .horario-item:last-child { border-bottom: none; }
+  .horario-day { color: #555; font-weight: 500; font-size: 0.9rem; }
+  .horario-time { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+  .horario-closed { color: #ccc; font-weight: 500; font-size: 0.9rem; }
+  .contact-info { margin-top: 28px; padding-top: 28px; border-top: 1px solid #ebebeb; }
+  .contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .contact-icon { font-size: 1.2rem; width: 32px; text-align: center; }
+  .contact-text { color: #444; font-size: 0.9rem; }
+  .map-container { overflow: hidden; height: 450px; border: 1px solid #ebebeb; }
+  .map-container iframe { width: 100%; height: 100%; border: none; }
+
+  /* CTA FINAL */
+  .cta-final {
+    background: linear-gradient(135deg, var(--dark) 0%, #1a1510 100%);
+    text-align: center; padding: 90px 40px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .cta-label { color: var(--gold); font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
+  .cta-final h2 { font-size: 2.5rem; color: #fff; font-weight: 800; margin-bottom: 16px; }
+  .cta-final p { color: #888; font-size: 1rem; margin-bottom: 40px; max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+  .cta-final-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-gold-lg {
+    background: var(--gold); color: #000; padding: 17px 40px;
+    border-radius: 4px; text-decoration: none; font-weight: 700; font-size: 1rem;
+    transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+  .btn-gold-lg:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline-gold {
+    background: transparent; color: var(--gold); padding: 17px 40px;
+    border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 1rem;
+    border: 1px solid rgba(201,168,76,0.4); transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .btn-outline-gold:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: #050505; color: #444;
+    text-align: center; padding: 28px 40px; font-size: 0.85rem;
+    border-top: 1px solid #1a1a1a;
+  }
+  footer strong { color: var(--gold); }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* WHATSAPP */
+  .whatsapp-btn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+    background: #25d366; color: #fff; border-radius: 50%; width: 60px; height: 60px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+    text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    transition: all 0.3s; animation: pulse 2s infinite;
+  }
+  .whatsapp-btn:hover { transform: scale(1.15); }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+    70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+
+  /* DIVIDER */
+  .gold-line { width: 60px; height: 2px; background: var(--gold); margin: 0 auto 20px; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.1rem; }
+    .hero::after { display: none; }
+    section { padding: 60px 20px; }
+    nav { padding: 12px 20px; }
+    .hero { padding: 100px 20px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-icon">✂️</span>
+    <span class="nav-logo-text">César <span>Girón</span></span>
+  </a>
+  <a href="tel:965465465" class="nav-cta">📞 Reservar cita</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✦ Peluquería de referencia en Elche</div>
+    <h1>El arte del estilo,<br><span>hecho a tu medida</span></h1>
+    <p>César Girón Peluquería — más de 20 años creando looks únicos en Elche. Cortes, color, tratamientos y mucho más. Donde tu imagen es lo primero.</p>
+    <div class="hero-btns">
+      <a href="tel:965465465" class="btn-gold">📞 Llamar — 965 46 54 65</a>
+      <a href="#servicios" class="btn-outline">Ver servicios ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">4.8★</div>
+        <div class="stat-label">Valoración Google</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">284+</div>
+        <div class="stat-label">Reseñas</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="section-label">Lo que ofrecemos</div>
+  <h2 class="section-title">Nuestros Servicios</h2>
+  <div class="gold-line"></div>
+  <p class="section-sub">Desde el corte más clásico hasta las últimas tendencias. Todo con productos de primera calidad y manos expertas.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">✂️</div>
+      <h3>Corte & Peinado</h3>
+      <p>Cortes personalizados adaptados a tu estilo y tipo de cabello. Para hombre y mujer.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <h3>Color & Tinte</h3>
+      <p>Coloraciones, mechas, balayage y técnicas de color más avanzadas del mercado.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💆</div>
+      <h3>Tratamientos</h3>
+      <p>Hidratación, keratina, nutrición profunda y tratamientos reparadores para tu cabello.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👰</div>
+      <h3>Peinados de Novia</h3>
+      <p>El look perfecto para el día más especial. Recogidos, semi-recogidos y estilos únicos.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💅</div>
+      <h3>Alisados</h3>
+      <p>Alisados permanentes y semipermanentes para un cabello liso y brillante durante meses.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌟</div>
+      <h3>Extensiones</h3>
+      <p>Extensiones de calidad para darle volumen y longitud a tu cabello de forma natural.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section class="porque">
+  <div class="section-label" style="color:var(--gold)">Nuestra propuesta de valor</div>
+  <h2 class="section-title-light">¿Por qué César Girón?</h2>
+  <div class="gold-line" style="margin-bottom:40px"></div>
+  <div class="porque-grid">
+    <div class="porque-item">
+      <div class="porque-num">01</div>
+      <h3>Experiencia Probada</h3>
+      <p>Más de 20 años perfeccionando el oficio en Elche. Conocemos cada tipo de cabello y cada tendencia.</p>
+    </div>
+    <div class="porque-item">
+      <div class="porque-num">02</div>
+      <h3>Atención Personalizada</h3>
+      <p>Escuchamos lo que quieres y te asesoramos para conseguir el resultado que mejor te sienta.</p>
+    </div>
+    <div class="porque-item">
+      <div class="porque-num">03</div>
+      <h3>Horario Flexible</h3>
+      <p>Abiertos de lunes a sábado con horario amplio. Lunes hasta las 19:00, martes a viernes hasta las 20:00.</p>
+    </div>
+    <div class="porque-item">
+      <div class="porque-num">04</div>
+      <h3>Productos Premium</h3>
+      <p>Solo trabajamos con marcas de primera línea para garantizar los mejores resultados y el cuidado de tu cabello.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section class="resenas">
+  <div class="section-label">Clientes satisfechos</div>
+  <h2 class="section-title">Lo que dicen de nosotros</h2>
+  <div class="gold-line"></div>
+  <p class="section-sub">Más de 284 clientes nos han valorado con 4.8 estrellas en Google. Esto es lo que cuentan:</p>
+  <div class="resenas-grid">
+    <div class="resena-card">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"Llevo años viniendo y siempre salgo encantada. César es un artista, entiende exactamente lo que quieres y el resultado siempre supera las expectativas."</p>
+      <div class="resena-author">
+        <div class="resena-avatar">L</div>
+        <div>
+          <div class="resena-name">Laura M.</div>
+          <div class="resena-via">Reseña en Google</div>
+        </div>
+        <span class="resena-badge">Verificado</span>
+      </div>
+    </div>
+    <div class="resena-card">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"El mejor salón de Elche sin duda. Profesionales al 100%, muy atentos y el ambiente es muy agradable. El color me quedó perfecto."</p>
+      <div class="resena-author">
+        <div class="resena-avatar">S</div>
+        <div>
+          <div class="resena-name">Sandra R.</div>
+          <div class="resena-via">Reseña en Google</div>
+        </div>
+        <span class="resena-badge">Verificado</span>
+      </div>
+    </div>
+    <div class="resena-card">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"Fui para hacerme el peinado de novia y fue una experiencia increíble. Me mimaron muchísimo y el resultado fue espectacular. Totalmente recomendable."</p>
+      <div class="resena-author">
+        <div class="resena-avatar">M</div>
+        <div>
+          <div class="resena-name">María T.</div>
+          <div class="resena-via">Reseña en Google</div>
+        </div>
+        <span class="resena-badge">Verificado</span>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:36px">
+    <a href="https://maps.google.com" target="_blank" style="color:var(--gold);font-weight:700;text-decoration:none;font-size:0.9rem;letter-spacing:1px;text-transform:uppercase;">
+      Ver las 284 reseñas en Google Maps →
+    </a>
+  </div>
+</section>
+
+<!-- HORARIO Y MAPA -->
+<section class="info-section">
+  <div class="section-label">Dónde encontrarnos</div>
+  <h2 class="section-title">Visítanos</h2>
+  <div class="gold-line"></div>
+  <p class="section-sub">En el corazón de Elche, siempre disponibles para cuidarte.</p>
+  <div class="info-grid">
+    <div class="horario-card">
+      <h3><span>✦</span> Horario de apertura</h3>
+      <div class="horario-item"><span class="horario-day">Lunes</span><span class="horario-time">10:00 – 19:00</span></div>
+      <div class="horario-item"><span class="horario-day">Martes</span><span class="horario-time">9:00 – 20:00</span></div>
+      <div class="horario-item"><span class="horario-day">Miércoles</span><span class="horario-time">9:00 – 20:00</span></div>
+      <div class="horario-item"><span class="horario-day">Jueves</span><span class="horario-time">9:00 – 20:00</span></div>
+      <div class="horario-item"><span class="horario-day">Viernes</span><span class="horario-time">9:00 – 20:00</span></div>
+      <div class="horario-item"><span class="horario-day">Sábado</span><span class="horario-time">9:00 – 14:00</span></div>
+      <div class="horario-item"><span class="horario-day">Domingo</span><span class="horario-closed">Cerrado</span></div>
+      <div class="contact-info">
+        <div class="contact-item"><span class="contact-icon">📍</span><span class="contact-text">Carrer Antonio Machado, 14, Elche (Alicante)</span></div>
+        <div class="contact-item"><span class="contact-icon">📞</span><span class="contact-text"><a href="tel:965465465" style="color:var(--gold);font-weight:700;text-decoration:none;">965 46 54 65</a></span></div>
+        <div class="contact-item"><span class="contact-icon">💬</span><span class="contact-text"><a href="https://wa.me/34965465465" style="color:var(--gold);font-weight:700;text-decoration:none;">WhatsApp directo</a></span></div>
+      </div>
+    </div>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3148.5!2d-0.7028!3d38.2650!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6272f5c1f3e12f%3A0x9c5bf59c63c0b5a4!2sCarrer%20Antonio%20Machado%2C%2014%2C%2003203%20Elx%2C%20Alicante!5e0!3m2!1ses!2ses!4v1700000000000"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="cta-label">¿Listo para el cambio?</div>
+  <h2>Reserva tu cita hoy</h2>
+  <p>Llámanos o escríbenos por WhatsApp. Estaremos encantados de atenderte y asesorarte para conseguir el look que deseas.</p>
+  <div class="cta-final-btns">
+    <a href="tel:965465465" class="btn-gold-lg">📞 Llamar — 965 46 54 65</a>
+    <a href="https://wa.me/34965465465" class="btn-outline-gold">💬 WhatsApp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2024 <strong>César Girón Peluquería</strong> · Carrer Antonio Machado, 14 · Elche · <a href="tel:965465465">965 46 54 65</a></p>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/34965465465" class="whatsapp-btn" target="_blank" title="WhatsApp">💬</a>
+
+</body>
+</html>
